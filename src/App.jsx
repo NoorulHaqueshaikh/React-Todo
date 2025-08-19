@@ -14,7 +14,7 @@ function App() {
 
 
   useEffect(() => {
-    setTodos(JSON.parse(localStorage.getItem("tasks")) || []);
+    setTodos(JSON.parse(localStorage.getItem("lists")) || []);
   },[])
 
   let submitHandle = (e) =>{
@@ -26,7 +26,7 @@ function App() {
     }
     let newTodos = [...todos,flagTodo]
     setTodos(newTodos)
-    localStorage.setItem("tasks",JSON.stringify(newTodos))
+    localStorage.setItem("lists",JSON.stringify(newTodos))
     setTodo("");
   }
 
@@ -42,7 +42,7 @@ function App() {
     let newTodos = [...todos];
     newTodos.splice(index,1);
     setTodos(newTodos)
-    localStorage.setItem("tasks",JSON.stringify(newTodos))
+    localStorage.setItem("lists",JSON.stringify(newTodos))
   }
 
   let changeToggle = (index) => {
@@ -54,7 +54,7 @@ function App() {
       }
     })
     setTodos(newTodos)
-    localStorage.setItem("tasks",JSON.stringify(newTodos))
+    localStorage.setItem("lists",JSON.stringify(newTodos))
   }
 
   const inputRef = useRef(null);
@@ -84,7 +84,7 @@ function App() {
       }
     })
     setTodos(newTodos)
-    localStorage.setItem("tasks",JSON.stringify(newTodos))
+    localStorage.setItem("lists",JSON.stringify(newTodos))
     setEdit("")
     setShow(false)
   }
